@@ -239,7 +239,7 @@ export default function Home() {
         <p className="menu-date">December 18, 2026</p>
         <p className="menu-title">Johnlery <em>&amp;</em> Donna</p>
         <nav aria-label="Invitation sections">
-          {[['invitation', 'The Invitation'], ['date', 'Save the Date'], ['details', 'Celebration'], ['gallery', 'Portraits']].map(([id, label]) => (
+          {[['invitation', 'The Invitation'], ['date', 'Save the Date'], ['details', 'Celebration'], ['story', 'Our Story'], ['gallery', 'Portraits']].map(([id, label]) => (
             <a key={id} href={`#${id}`} onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>{label}</a>
           ))}
         </nav>
@@ -378,6 +378,26 @@ export default function Home() {
         <blockquote>“In every lifetime,<br />I would still choose you.”</blockquote>
       </section>
 
+      <section id="story" className="wedding-story" aria-labelledby="story-title">
+        <h2 id="story-title">Our story</h2>
+        <div className="story-prints">
+          <div className="story-print">
+            <Image src="/images/johnlery-donna/07-playful-chair.webp" alt="Johnlery hiding flowers behind his back as Donna smiles" width={1360} height={2040} unoptimized />
+          </div>
+          <div className="story-print">
+            <Image src="/images/johnlery-donna/15-couch-playful.webp" alt="Donna reaching up to touch Johnlery’s chin" width={1360} height={2040} unoptimized />
+          </div>
+          <div className="story-print">
+            <Image src="/images/johnlery-donna/date-camera.webp" alt="Johnlery and Donna holding up their December 18 calendar" width={1254} height={1254} unoptimized />
+          </div>
+        </div>
+        <div className="story-note">
+          <p>A bouquet hidden behind a back, a hand on a cheek, a little calendar held up for the camera. When we look at these photos years from now, we hope those are the details we’ll remember.</p>
+          <p>Someday that little calendar will mark our first anniversary, then our tenth. For now, December 18 is the morning we get to hold each other’s hands in Mabini and say our vows. It means so much to share that day with you.</p>
+          <p className="story-signature">With love, Johnlery &amp; Donna</p>
+        </div>
+      </section>
+
       <section id="gallery" className="gallery section-pad">
         <div className="gallery-heading">
           <div><p className="eyebrow">Before the vows</p><h2>Our portraits</h2></div>
@@ -392,6 +412,11 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <figure id="promise" className="proposal-banner">
+        <Image src="/images/johnlery-donna/proposal-garden.webp" alt="Johnlery kneels and offers Donna a bouquet on a garden terrace at dusk." width={2172} height={724} unoptimized />
+        <figcaption>For all our days.</figcaption>
+      </figure>
 
       <section className="closing section-pad">
         <p className="eyebrow light">With all our love</p>
