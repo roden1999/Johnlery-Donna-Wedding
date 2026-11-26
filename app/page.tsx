@@ -1,9 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 
 const WEDDING_DATE = new Date("2026-12-18T09:00:00+08:00");
+const WEDDING_MIDNIGHT = Date.parse("2026-12-18T00:00:00+08:00");
+const NEXT_MIDNIGHT = Date.parse("2026-12-19T00:00:00+08:00");
+const CITY_HALL_MAP = "https://share.google/lqM5U87BWELtojiPb";
+const RECEPTION_MAP = "https://share.google/18oaFI3DgVx6BZ50s";
 
 const sponsors = [
   {
@@ -27,38 +32,88 @@ const gallery = [
   { src: "/images/johnlery-donna/01-embrace.webp", alt: "Johnlery and Donna sharing an embrace", position: "center 52%" },
 ];
 
-function FamilyMoment({ placement }: { placement: "portrait" | "calendar" }) {
-  const scene = useRef<HTMLDivElement>(null);
-  const [arrived, setArrived] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+function VenuePhoto({ name, scene, watercolor, photograph }: {
+  name: string;
+  scene: string;
+  watercolor: string;
+  photograph: string;
+}) {
+  const [showPhoto, setShowPhoto] = useState(false);
+  const action = showPhoto ? "View watercolor" : "View venue photo";
+  return (
+    <button type="button" className="venue-preview" aria-label={`${action} of ${name}`} onClick={() => setShowPhoto(value => !value)}>
+      <span className="venue-picture">
+        <Image src={showPhoto ? photograph : watercolor} alt={`${showPhoto ? "Photograph" : "Watercolor"} of ${scene}`} fill
+          style={{ objectFit: showPhoto ? "contain" : "cover" }} quality={92} sizes="(max-width: 760px) 90vw, 480px" />
+      </span>
+      <span className="venue-preview-action">{action} <span aria-hidden="true">⇄</span></span>
+    </button>
+  );
+}
+
+function GuestGreeting() {
+  const guest = useSearchParams().get("guest")?.trim();
+  return guest ? <p className="guest-greeting">Dear {guest},</p> : <p className="eyebrow light">Together with their families</p>;
+}
+
+function PortraitViewer({ initialIndex, dismiss }: { initialIndex: number; dismiss: () => void }) {
+  const [index, setIndex] = useState(initialIndex);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
+  const photo = gallery[index];
+  const advance = (amount: number) => setIndex(current => (current + amount + gallery.length) % gallery.length);
 
   useEffect(() => {
-    if (!scene.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setArrived(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.65 });
-    observer.observe(scene.current);
-    return () => observer.disconnect();
+    const modal = dialog.current;
+    modal?.showModal();
+    return () => modal?.close();
   }, []);
 
   return (
-    <div ref={scene} className={`family-scene family-scene--${placement}${arrived && loaded ? " started" : ""}`}>
-      <div className="baby-position">
-        <div className="baby-frame">
-          <Image src="/images/johnlery-donna/baby-turn-and-smile.webp" alt="Their son crawls in, looks up at his parents, then turns to you and smiles." width={1200} height={1050} unoptimized onLoad={() => setLoaded(true)} />
+    <dialog ref={dialog} className="lightbox" aria-label="Wedding portrait gallery"
+      onCancel={event => { event.preventDefault(); dismiss(); }}
+      onKeyDown={event => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          advance(event.key === "ArrowLeft" ? -1 : 1);
+        }
+      }}>
+      <button className="lightbox-close" type="button" onClick={dismiss} aria-label="Close photo">×</button>
+      <div className="lightbox-photo"
+        onTouchStart={event => {
+          const touch = event.touches[0];
+          swipe.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+        }}
+        onTouchCancel={() => { swipe.current = null; }}
+        onTouchEnd={event => {
+          const start = swipe.current;
+          swipe.current = null;
+          if (!start || event.touches.length) return;
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - start.x;
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(touch.clientY - start.y) * 1.5) advance(dx < 0 ? 1 : -1);
+        }}>
+        <Image src={photo.src} alt={photo.alt} fill unoptimized />
+      </div>
+      <div className="lightbox-footer">
+        <p>{photo.alt}</p>
+        <div className="portrait-controls">
+          <button type="button" aria-label="Previous portrait" onClick={() => advance(-1)}>←</button>
+          <span aria-live="polite" aria-atomic="true">{index + 1} of {gallery.length}</span>
+          <button type="button" aria-label="Next portrait" onClick={() => advance(1)}>→</button>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
 
 function useCountdown() {
   const calculate = () => {
-    const distance = Math.max(0, WEDDING_DATE.getTime() - Date.now());
+    const now = Date.now();
+    const distance = Math.max(0, WEDDING_DATE.getTime() - now);
     return {
+      showItinerary: now >= WEDDING_MIDNIGHT,
+      isWeddingDay: now >= WEDDING_MIDNIGHT && now < NEXT_MIDNIGHT,
       days: Math.floor(distance / 86_400_000),
       hours: Math.floor((distance / 3_600_000) % 24),
       minutes: Math.floor((distance / 60_000) % 60),
@@ -66,7 +121,7 @@ function useCountdown() {
     };
   };
 
-  const [time, setTime] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [time, setTime] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0, showItinerary: false, isWeddingDay: false });
 
   useEffect(() => {
     const tick = () => setTime(calculate());
@@ -84,18 +139,7 @@ export default function Home() {
   const [selectedPhoto, setSelectedPhoto] = useState<number | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const musicChoiceMade = useRef(false);
-  const datePortrait = useRef<HTMLDivElement>(null);
-  const [dateInView, setDateInView] = useState(false);
-  const [gazeLoaded, setGazeLoaded] = useState(false);
   const countdown = useCountdown();
-
-  useEffect(() => {
-    const portrait = datePortrait.current;
-    if (!portrait) return;
-    const observer = new IntersectionObserver(([entry]) => setDateInView(entry.isIntersecting), { threshold: 0.25 });
-    observer.observe(portrait);
-    return () => observer.disconnect();
-  }, []);
 
   const countdownItems = useMemo(
     () => [
@@ -111,7 +155,6 @@ export default function Home() {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuOpen(false);
-        setSelectedPhoto(null);
       }
     };
     document.addEventListener("keydown", onKeyDown);
@@ -214,7 +257,9 @@ export default function Home() {
         </div>
         <div className="hero-frame" aria-hidden="true" />
         <div className="hero-content">
-          <p className="eyebrow light">Together with their families</p>
+          <Suspense fallback={<p className="eyebrow light">Together with their families</p>}>
+            <GuestGreeting />
+          </Suspense>
           <h1 id="hero-title"><span>Johnlery</span><b>&amp;</b><span>Donna</span></h1>
           <div className="silver-rule"><i /><span>J · D</span><i /></div>
           <p className="hero-date">DECEMBER 18, 2026 · 9:00 AM</p>
@@ -241,26 +286,42 @@ export default function Home() {
       </section>
 
       <section id="date" className="date-section section-pad">
-        <div className="date-photo-wrap" ref={datePortrait}>
+        <div className="date-photo-wrap">
           <Image src="/images/johnlery-donna/date-camera.webp" alt="Johnlery and Donna holding their December 18 calendar against a midnight-blue backdrop" fill unoptimized />
-          <Image className={`date-gaze${dateInView && gazeLoaded ? " visible" : ""}`} src="/images/johnlery-donna/date-gaze.webp" alt="" fill unoptimized onLoad={() => setGazeLoaded(true)} />
-          <FamilyMoment placement="portrait" />
         </div>
         <div className="date-card">
           <p className="eyebrow light">Save the date</p>
-          <div className="calendar-lockup"><span>DEC</span><strong>18</strong><small>FRIDAY · 2026</small></div>
+          <time className="calendar-lockup" dateTime="2026-12-18"><span>December</span><strong>18</strong><small>Friday · 2026</small></time>
           <p>Friday morning at nine, Philippine time</p>
           <a className="outline-button" href="/civil-wedding.ics" download>Add to calendar</a>
-          <FamilyMoment placement="calendar" />
         </div>
       </section>
 
+      {countdown.showItinerary ? (
+        <section className="countdown wedding-itinerary" aria-label="Wedding day itinerary">
+          <p className="eyebrow light">December 18 · Mabini</p>
+          <h2>{countdown.isWeddingDay ? "Today’s the day" : "Our wedding day"}</h2>
+          <ol>
+            <li>
+              <span>9:00 AM · Civil ceremony</span>
+              <strong>Municipality of Mabini</strong>
+              <a href={CITY_HALL_MAP} target="_blank" rel="noreferrer">Directions to city hall ↗</a>
+            </li>
+            <li>
+              <span>After the ceremony · Reception</span>
+              <strong>Nik Nik Mabini</strong>
+              <a href={RECEPTION_MAP} target="_blank" rel="noreferrer">Directions to reception ↗</a>
+            </li>
+          </ol>
+        </section>
+      ) : (
       <section className="countdown" aria-label="Countdown to the wedding">
         <p className="eyebrow light">Until we say “I do”</p>
-        <div className="countdown-grid" aria-live="polite">
+        <div className="countdown-grid">
           {countdownItems.map(([value, label]) => <div key={label}><strong>{String(value).padStart(2, "0")}</strong><span>{label}</span></div>)}
         </div>
       </section>
+      )}
 
       <section id="details" className="details section-pad">
         <div className="details-heading">
@@ -269,18 +330,20 @@ export default function Home() {
         </div>
         <div className="detail-cards">
           <article>
-            <Image className="venue-photo" src="/images/mabini-watercolor.png" alt="Watercolor of the arched entrance at Mabini municipal hall" width={1672} height={941} quality={92} sizes="(max-width: 760px) 90vw, 480px" />
-            <p className="eyebrow">Civil ceremony</p>
+            <VenuePhoto name="Mabini municipal hall" scene="the arched entrance at Mabini municipal hall"
+              watercolor="/images/mabini-watercolor.png" photograph="/images/mabini-municipality.png" />
+            <p className="eyebrow">Civil ceremony · 9:00 AM</p>
             <h3>Municipality of Mabini</h3>
-            <p>December 18, 2026 · 9:00 AM<br />Wedding officiated by a judge</p>
-            <a className="venue-link" href="https://share.google/lqM5U87BWELtojiPb" target="_blank" rel="noreferrer">Directions to city hall</a>
+            <p className="venue-note">December 18, 2026 · Officiated by a judge</p>
+            <a className="venue-link" href={CITY_HALL_MAP} target="_blank" rel="noreferrer">Directions to city hall <span aria-hidden="true">↗</span></a>
           </article>
           <article>
-            <Image className="venue-photo" src="/images/nik-nik-watercolor.png" alt="Watercolor of the wooden bridge and hanging lights at Nik Nik Mabini" width={1847} height={851} quality={92} sizes="(max-width: 760px) 90vw, 480px" />
-            <p className="eyebrow">Reception</p>
+            <VenuePhoto name="Nik Nik Mabini" scene="the wooden bridge and hanging lights at Nik Nik Mabini"
+              watercolor="/images/nik-nik-watercolor.png" photograph="/images/nik-nik-mabini.png" />
+            <p className="eyebrow">Wedding reception</p>
             <h3>Nik Nik Mabini</h3>
-            <p>Join us after the ceremony.</p>
-            <a className="venue-link" href="https://share.google/18oaFI3DgVx6BZ50s" target="_blank" rel="noreferrer">Directions to Nik Nik</a>
+            <p className="venue-note">Join us after the ceremony.</p>
+            <a className="venue-link" href={RECEPTION_MAP} target="_blank" rel="noreferrer">Directions to Nik Nik <span aria-hidden="true">↗</span></a>
           </article>
         </div>
         <section className="principal-sponsors" aria-label="Principal sponsors">
@@ -339,13 +402,7 @@ export default function Home() {
       </section>
 
       {selectedPhoto !== null && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged wedding portrait">
-          <button className="lightbox-close" type="button" onClick={() => setSelectedPhoto(null)} aria-label="Close photo">×</button>
-          <div className="lightbox-photo">
-            <Image src={gallery[selectedPhoto].src} alt={gallery[selectedPhoto].alt} fill unoptimized />
-          </div>
-          <p>{gallery[selectedPhoto].alt}</p>
-        </div>
+        <PortraitViewer initialIndex={selectedPhoto} dismiss={() => setSelectedPhoto(null)} />
       )}
     </main>
   );
