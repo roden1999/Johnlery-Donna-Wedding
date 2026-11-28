@@ -1,8 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import CinematicIntro from "./components/CinematicIntro";
+import MotionDirector from "./components/MotionDirector";
+import OpeningGate from "./components/OpeningGate";
+import SmoothScroll from "./components/SmoothScroll";
 
 const WEDDING_DATE = new Date("2026-12-18T09:00:00+08:00");
 const WEDDING_MIDNIGHT = Date.parse("2026-12-18T00:00:00+08:00");
@@ -11,25 +14,25 @@ const CITY_HALL_MAP = "https://share.google/lqM5U87BWELtojiPb";
 const RECEPTION_MAP = "https://share.google/18oaFI3DgVx6BZ50s";
 
 const sponsors = [
-  {
-    side: "Donna’s side",
-    pairs: ["Lucelo Ramos & Mila Ramos", "Allan Maralit & Marie Maralit", "Sean Yi & Jaye Kim", "Tony Beloso & Neneth Beloso"],
-  },
-  {
-    side: "Johnlery’s side",
-    pairs: ["Tristan Paolo Jusi & Gette Fundan", "Ruth Fundan & Jun", "Belia Sawali & Rene Sawali", "Maileen Sarmiento & Gaddy Sarmiento"],
-  },
+  "Lucelo Ramos & Mila Ramos",
+  "Allan Maralit & Marie Maralit",
+  "Sean Yi & Jaye Kim",
+  "Tony Beloso & Neneth Beloso",
+  "Tristan Paolo Jusi & Gette Fundan",
+  "Ruth Fundan & Jun",
+  "Belia Sawali & Rene Sawali",
+  "Maileen Sarmiento & Gaddy Sarmiento",
 ];
 
 const gallery = [
-  { src: "/images/johnlery-donna/04-proposal.webp", alt: "Johnlery offering Donna a bouquet", position: "center 62%" },
-  { src: "/images/johnlery-donna/02-seated-look.webp", alt: "Johnlery and Donna sharing a tender look", position: "center 64%" },
-  { src: "/images/johnlery-donna/06-bouquet-seated.webp", alt: "Johnlery and Donna seated with a flower bouquet", position: "center 58%" },
-  { src: "/images/johnlery-donna/14-couch-gaze.webp", alt: "Johnlery and Donna looking at one another on a couch", position: "center 52%" },
-  { src: "/images/johnlery-donna/13-chair-embrace.webp", alt: "Johnlery embracing Donna as she holds a bouquet", position: "center 50%" },
-  { src: "/images/johnlery-donna/05-standing.webp", alt: "Johnlery and Donna standing together", position: "center 58%" },
-  { src: "/images/johnlery-donna/15-couch-playful.webp", alt: "Donna playfully holding Johnlery's chin", position: "center 50%" },
-  { src: "/images/johnlery-donna/01-embrace.webp", alt: "Johnlery and Donna sharing an embrace", position: "center 52%" },
+  { src: "/images/johnlery-donna/04-proposal.webp", alt: "Johnlery offering Dona a bouquet", position: "center 62%" },
+  { src: "/images/johnlery-donna/02-seated-look.webp", alt: "Johnlery and Dona sharing a tender look", position: "center 64%" },
+  { src: "/images/johnlery-donna/06-bouquet-seated.webp", alt: "Johnlery and Dona seated with a flower bouquet", position: "center 58%" },
+  { src: "/images/johnlery-donna/14-couch-gaze.webp", alt: "Johnlery and Dona looking at one another on a couch", position: "center 52%" },
+  { src: "/images/johnlery-donna/13-chair-embrace.webp", alt: "Johnlery embracing Dona as she holds a bouquet", position: "center 50%" },
+  { src: "/images/johnlery-donna/05-standing.webp", alt: "Johnlery and Dona standing together", position: "center 58%" },
+  { src: "/images/johnlery-donna/15-couch-playful.webp", alt: "Dona playfully holding Johnlery's chin", position: "center 50%" },
+  { src: "/images/johnlery-donna/01-embrace.webp", alt: "Johnlery and Dona sharing an embrace", position: "center 52%" },
 ];
 
 function VenuePhoto({ name, scene, watercolor, photograph }: {
@@ -49,11 +52,6 @@ function VenuePhoto({ name, scene, watercolor, photograph }: {
       <span className="venue-preview-action">{action} <span aria-hidden="true">⇄</span></span>
     </button>
   );
-}
-
-function GuestGreeting() {
-  const guest = useSearchParams().get("guest")?.trim();
-  return guest ? <p className="guest-greeting">Dear {guest},</p> : <p className="eyebrow light">Together with their families</p>;
 }
 
 function PortraitViewer({ initialIndex, dismiss }: { initialIndex: number; dismiss: () => void }) {
@@ -96,7 +94,6 @@ function PortraitViewer({ initialIndex, dismiss }: { initialIndex: number; dismi
         <Image src={photo.src} alt={photo.alt} fill unoptimized />
       </div>
       <div className="lightbox-footer">
-        <p>{photo.alt}</p>
         <div className="portrait-controls">
           <button type="button" aria-label="Previous portrait" onClick={() => advance(-1)}>←</button>
           <span aria-live="polite" aria-atomic="true">{index + 1} of {gallery.length}</span>
@@ -219,7 +216,7 @@ export default function Home() {
       <audio ref={audioRef} src="/audio/palagi-benchie-piano.mp3" loop preload="auto" />
 
       <header className="topbar">
-        <a className="brand" href="#top" aria-label="Johnlery and Donna, back to top">
+        <a className="brand" href="#top" aria-label="Johnlery and Dona, back to top">
           <span>J</span><i>&amp;</i><span>D</span>
         </a>
         <div className="top-actions">
@@ -237,7 +234,7 @@ export default function Home() {
       <button className={`menu-veil ${menuOpen ? "is-visible" : ""}`} type="button" onClick={closeMenu} aria-label="Close menu" tabIndex={menuOpen ? 0 : -1} />
       <aside id="menu" className={`menu-panel ${menuOpen ? "is-open" : ""}`} aria-hidden={!menuOpen}>
         <p className="menu-date">December 18, 2026</p>
-        <p className="menu-title">Johnlery <em>&amp;</em> Donna</p>
+        <p className="menu-title">Johnlery <em>&amp;</em> Dona</p>
         <nav aria-label="Invitation sections">
           {[['invitation', 'The Invitation'], ['date', 'Save the Date'], ['details', 'Celebration'], ['story', 'Our Story'], ['gallery', 'Portraits']].map(([id, label]) => (
             <a key={id} href={`#${id}`} onClick={closeMenu} tabIndex={menuOpen ? 0 : -1}>{label}</a>
@@ -246,9 +243,11 @@ export default function Home() {
         <span className="menu-signoff">A love written in midnight blue.</span>
       </aside>
 
+      <CinematicIntro />
+
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-portrait">
-          <Image className="hero-photo" src="/images/johnlery-donna/11-bouquet-blue.webp" alt="Johnlery embracing Donna as she holds a bouquet" fill preload unoptimized />
+          <Image className="hero-photo" src="/images/johnlery-donna/11-bouquet-blue.webp" alt="Johnlery embracing Dona as she holds a bouquet" fill preload unoptimized />
         </div>
         <div className="hero-tint" />
         <div className="hero-stars" aria-hidden="true">
@@ -257,10 +256,10 @@ export default function Home() {
         </div>
         <div className="hero-frame" aria-hidden="true" />
         <div className="hero-content">
-          <Suspense fallback={<p className="eyebrow light">Together with their families</p>}>
-            <GuestGreeting />
-          </Suspense>
-          <h1 id="hero-title"><span>Johnlery</span><b>&amp;</b><span>Donna</span></h1>
+          <div className="hero-greeting">
+            <p className="eyebrow light">Together with their families</p>
+          </div>
+          <h1 id="hero-title"><span>Johnlery</span><b>&amp;</b><span>Dona</span></h1>
           <div className="silver-rule"><i /><span>J · D</span><i /></div>
           <p className="hero-date">DECEMBER 18, 2026 · 9:00 AM</p>
         </div>
@@ -272,13 +271,13 @@ export default function Home() {
         <div className="invitation-copy reveal-copy">
           <p className="eyebrow">You are warmly invited</p>
           <h2>One promise.<br /><em>One beautiful forever.</em></h2>
-          <p className="lead">Johnlery Del Mundo Ramos and Donna Castillo Maala invite you to witness their civil wedding in Mabini.</p>
+          <p className="lead">Johnlery Del Mundo Ramos and Dona Castillo Maala invite you to witness their civil wedding in Mabini.</p>
           <p>Join us as we celebrate a love that feels like home—steady, luminous, and entirely our own.</p>
           <div className="signature">J <span>&amp;</span> D</div>
         </div>
         <div className="portrait-card portrait-primary">
           <div className="portrait-mat">
-            <Image src="/images/johnlery-donna/06-bouquet-seated.webp" alt="Donna holding her bouquet, seated beside Johnlery" fill unoptimized />
+            <Image src="/images/johnlery-donna/06-bouquet-seated.webp" alt="Dona holding her bouquet, seated beside Johnlery" fill unoptimized />
           </div>
           <p><span>December</span> Our forever begins</p>
         </div>
@@ -287,12 +286,12 @@ export default function Home() {
 
       <section id="date" className="date-section section-pad">
         <div className="date-photo-wrap">
-          <Image src="/images/johnlery-donna/date-camera.webp" alt="Johnlery and Donna holding their December 18 calendar against a midnight-blue backdrop" fill unoptimized />
+          <Image src="/images/johnlery-donna/01-embrace.webp" alt="Johnlery and Dona holding their December 18 calendar against a midnight-blue backdrop" fill unoptimized />
         </div>
         <div className="date-card">
           <p className="eyebrow light">Save the date</p>
           <time className="calendar-lockup" dateTime="2026-12-18"><span>December</span><strong>18</strong><small>Friday · 2026</small></time>
-          <p>Friday morning at nine, Philippine time</p>
+          <p>Friday morning at 9am</p>
           <a className="outline-button" href="/civil-wedding.ics" download>Add to calendar</a>
         </div>
       </section>
@@ -334,7 +333,7 @@ export default function Home() {
               watercolor="/images/mabini-watercolor.png" photograph="/images/mabini-municipality.png" />
             <p className="eyebrow">Civil ceremony · 9:00 AM</p>
             <h3>Municipality of Mabini</h3>
-            <p className="venue-note">December 18, 2026 · Officiated by a judge</p>
+            <p className="venue-note">December 18, 2026 </p>
             <a className="venue-link" href={CITY_HALL_MAP} target="_blank" rel="noreferrer">Directions to city hall <span aria-hidden="true">↗</span></a>
           </article>
           <article>
@@ -350,14 +349,9 @@ export default function Home() {
           <p className="eyebrow">Our principal sponsors</p>
           <h3>Ninong &amp; Ninang</h3>
           <p>Thank you for standing beside us as we exchange our vows.</p>
-          <div className="sponsor-families">
-            {sponsors.map(({ side, pairs }) => (
-              <div key={side}>
-                <h4>{side}</h4>
-                <ul>{pairs.map(pair => <li key={pair}>{pair}</li>)}</ul>
-              </div>
-            ))}
-          </div>
+          <ul className="sponsor-list">
+            {sponsors.map(pair => <li key={pair}>{pair}</li>)}
+          </ul>
         </section>
         <div className="palette-block">
           <div>
@@ -372,7 +366,7 @@ export default function Home() {
 
       <section className="editorial-quote">
         <div className="quote-portrait">
-          <Image src="/images/johnlery-donna/07-playful-chair.webp" alt="Johnlery hiding the bouquet behind his back as Donna smiles at him" fill unoptimized />
+          <Image src="/images/johnlery-donna/07-playful-chair.webp" alt="Johnlery hiding the bouquet behind his back as Dona smiles at him" fill unoptimized />
         </div>
         <div className="quote-shade" />
         <blockquote>“In every lifetime,<br />I would still choose you.”</blockquote>
@@ -382,19 +376,21 @@ export default function Home() {
         <h2 id="story-title">Our story</h2>
         <div className="story-prints">
           <div className="story-print">
-            <Image src="/images/johnlery-donna/07-playful-chair.webp" alt="Johnlery hiding flowers behind his back as Donna smiles" width={1360} height={2040} unoptimized />
+            <Image src="/images/johnlery-donna/07-playful-chair.webp" alt="Johnlery hiding flowers behind his back as Dona smiles" width={1360} height={2040} unoptimized />
           </div>
           <div className="story-print">
-            <Image src="/images/johnlery-donna/15-couch-playful.webp" alt="Donna reaching up to touch Johnlery’s chin" width={1360} height={2040} unoptimized />
+            <Image src="/images/johnlery-donna/15-couch-playful.webp" alt="Dona reaching up to touch Johnlery’s chin" width={1360} height={2040} unoptimized />
           </div>
           <div className="story-print">
-            <Image src="/images/johnlery-donna/date-camera.webp" alt="Johnlery and Donna holding up their December 18 calendar" width={1254} height={1254} unoptimized />
+            <Image src="/images/johnlery-donna/01-embrace.webp" alt="Johnlery and Dona holding up their December 18 calendar" width={1254} height={1254} unoptimized />
           </div>
         </div>
         <div className="story-note">
-          <p>A bouquet hidden behind a back, a hand on a cheek, a little calendar held up for the camera. When we look at these photos years from now, we hope those are the details we’ll remember.</p>
-          <p>Someday that little calendar will mark our first anniversary, then our tenth. For now, December 18 is the morning we get to hold each other’s hands in Mabini and say our vows. It means so much to share that day with you.</p>
-          <p className="story-signature">With love, Johnlery &amp; Donna</p>
+          <p>Dona was the first girl Johnlery ever courted, and the first he ever fell in love with. In 2014, during our fourth year of high school, a nervous question finally got its yes, and our story began.</p>
+          <p>We grew up side by side. Not every chapter was easy; we faced trials we didn’t always know how to handle. But each time, we chose each other again, and that choice became our quiet, steady kind of love.</p>
+          <p>Along the way we were given our sweetest blessing, our little boy, Caius Matthew, who made us a family long before any vows.</p>
+          <p>Now, on December 18, we finally hold each other’s hands in Mabini and make it forever. It means so much to share that day with you.</p>
+          <p className="story-signature">With love, Johnlery &amp; Dona</p>
         </div>
       </section>
 
@@ -414,17 +410,21 @@ export default function Home() {
       </section>
 
       <figure id="promise" className="proposal-banner">
-        <Image src="/images/johnlery-donna/proposal-garden.webp" alt="Johnlery kneels and offers Donna a bouquet on a garden terrace at dusk." width={2172} height={724} unoptimized />
+        <Image src="/images/johnlery-donna/proposal-garden.webp" alt="Johnlery kneels and offers Dona a bouquet on a garden terrace at dusk." width={2172} height={724} unoptimized />
         <figcaption>For all our days.</figcaption>
       </figure>
 
       <section className="closing section-pad">
         <p className="eyebrow light">With all our love</p>
-        <p className="closing-script">See you in Mabini</p>
-        <h2>Johnlery <span>&amp;</span> Donna</h2>
-        <div className="closing-date"><i />18 · 12 · 2026<i /></div>
+        <p className="closing-script">See you</p>
+        <h2>Johnlery <span>&amp;</span> Dona</h2>
+        <div className="closing-date"><i />12 · 18 · 2026<i /></div>
         <a href="#top">Back to the beginning</a>
       </section>
+
+      <MotionDirector />
+      <SmoothScroll />
+      <OpeningGate />
 
       {selectedPhoto !== null && (
         <PortraitViewer initialIndex={selectedPhoto} dismiss={() => setSelectedPhoto(null)} />

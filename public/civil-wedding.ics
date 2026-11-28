@@ -1,11 +1,11 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Johnlery and Donna//Wedding Invitation//EN
+PRODID:-//Johnlery and Dona//Wedding Invitation//EN
 BEGIN:VEVENT
-UID:20261218-0900-johnlery-donna@mabini.invalid
+UID:20261218-0900-johnlery-Dona@mabini.invalid
 DTSTAMP:20261126T000000Z
 DTSTART:20261218T010000Z
-SUMMARY:Civil wedding of Johnlery Del Mundo Ramos and Donna Castillo Maala
+SUMMARY:Civil wedding of Johnlery Del Mundo Ramos and Dona Castillo Maala
 LOCATION:Municipality of Mabini
 DESCRIPTION:Reception follows at Nik Nik Mabini.
 END:VEVENT
