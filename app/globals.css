@@ -474,8 +474,13 @@ img { display: block; }
 .venue-link { margin-top: auto; gap: 12px; border: 1px solid #74869d; color: var(--navy-soft); font-size: 14px; }
 .venue-link:hover, .venue-link:focus-visible { background: var(--navy); color: var(--pearl); }
 .venue-link:focus-visible { outline-color: var(--navy); }
-.sponsor-list { max-width: 820px; margin: 2rem auto 0; padding: 1.4rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: .2rem 3rem; list-style: none; border-top: 1px solid var(--silver); }
-.sponsor-list li { line-height: 2; font-family: var(--font-serif); font-size: 1.08rem; }
+.sponsor-list { max-width: 680px; margin: 2rem auto 0; padding: 1.4rem 0 0; display: grid; gap: .35rem; list-style: none; border-top: 1px solid var(--silver); }
+/* Every "&" sits on the same centre line: names hug it from both sides */
+.sponsor-list li { display: grid; grid-template-columns: minmax(0, 1fr) 2.2em minmax(0, 1fr); align-items: baseline; line-height: 1.5; font-family: var(--font-serif); font-size: 1.08rem; }
+.sponsor-name--left { text-align: right; }
+.sponsor-name--right { text-align: left; }
+.sponsor-amp { color: var(--slate); font-family: var(--font-script); font-size: 1.15em; text-align: center; }
+@media (max-width: 420px) { .sponsor-list li { font-size: .98rem; grid-template-columns: minmax(0, 1fr) 1.8em minmax(0, 1fr); } }
 .hero-portrait, .quote-portrait { position: absolute; inset: 0; }
 .hero-portrait { z-index: -4; }
 
@@ -724,3 +729,10 @@ body.locked .topbar.is-tucked { transform: none; }
   .gallery-grid { grid-auto-rows: auto; }
   .gallery-grid .gallery-item { grid-column: auto; grid-row: auto; aspect-ratio: 2 / 3; }
 }
+/* Monogram veil: composited layers so the zoom never repaints the mask */
+.cine-veil-wrap, .cine-veil-intro { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform, opacity; backface-visibility: hidden; }
+
+/* ---------- Falling silver petals (gate + closing) ---------- */
+.petal-fall { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.closing { position: relative; overflow: hidden; }
+.closing > :not(.petal-fall) { position: relative; z-index: 1; }

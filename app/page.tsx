@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import CinematicIntro from "./components/CinematicIntro";
 import MotionDirector from "./components/MotionDirector";
 import OpeningGate from "./components/OpeningGate";
+import PetalFall from "./components/PetalFall";
 import SmoothScroll from "./components/SmoothScroll";
 
 const WEDDING_DATE = new Date("2026-12-18T09:00:00+08:00");
@@ -15,9 +16,9 @@ const RECEPTION_MAP = "https://share.google/18oaFI3DgVx6BZ50s";
 
 const sponsors = [
   "Lucelo Ramos & Mila Ramos",
-  "Allan Maralit & Marie Maralit",
+  "Allan Maralit & Maria Maralit",
   "Sean Yi & Jaye Kim",
-  "Tony Beloso & Neneth Beloso",
+  "Antonio Beloso & Neneth Beloso",
   "Tristan Paolo Jusi & Gette Fundan",
   "Ruth Fundan & Jun",
   "Belia Sawali & Rene Sawali",
@@ -271,7 +272,7 @@ export default function Home() {
         <div className="invitation-copy reveal-copy">
           <p className="eyebrow">You are warmly invited</p>
           <h2>One promise.<br /><em>One beautiful forever.</em></h2>
-          <p className="lead">Johnlery Del Mundo Ramos and Dona Castillo Maala invite you to witness their civil wedding in Mabini.</p>
+          <p className="lead">Johnlery Ramos and Dona Maala invite you to witness their civil wedding in Mabini.</p>
           <p>Join us as we celebrate a love that feels like home—steady, luminous, and entirely our own.</p>
           <div className="signature">J <span>&amp;</span> D</div>
         </div>
@@ -303,7 +304,7 @@ export default function Home() {
           <ol>
             <li>
               <span>9:00 AM · Civil ceremony</span>
-              <strong>Municipality of Mabini</strong>
+              <strong>Mabini Municipal Hall</strong>
               <a href={CITY_HALL_MAP} target="_blank" rel="noreferrer">Directions to city hall ↗</a>
             </li>
             <li>
@@ -332,7 +333,7 @@ export default function Home() {
             <VenuePhoto name="Mabini municipal hall" scene="the arched entrance at Mabini municipal hall"
               watercolor="/images/mabini-watercolor.png" photograph="/images/mabini-municipality.png" />
             <p className="eyebrow">Civil ceremony · 9:00 AM</p>
-            <h3>Municipality of Mabini</h3>
+            <h3>Mabini Municipal Hall</h3>
             <p className="venue-note">December 18, 2026 </p>
             <a className="venue-link" href={CITY_HALL_MAP} target="_blank" rel="noreferrer">Directions to city hall <span aria-hidden="true">↗</span></a>
           </article>
@@ -350,7 +351,17 @@ export default function Home() {
           <h3>Ninong &amp; Ninang</h3>
           <p>Thank you for standing beside us as we exchange our vows.</p>
           <ul className="sponsor-list">
-            {sponsors.map(pair => <li key={pair}>{pair}</li>)}
+            {sponsors.map(pair => {
+              const [ninong, ninang] = pair.split(" & ");
+              return (
+                <li key={pair}>
+                  <span className="sponsor-name sponsor-name--left">{ninong}</span>
+                  <span className="sponsor-amp" aria-hidden="true">&amp;</span>
+                  <span className="sr-only"> and </span>
+                  <span className="sponsor-name sponsor-name--right">{ninang}</span>
+                </li>
+              );
+            })}
           </ul>
         </section>
         <div className="palette-block">
@@ -415,6 +426,7 @@ export default function Home() {
       </figure>
 
       <section className="closing section-pad">
+        <PetalFall density={0.8} />
         <p className="eyebrow light">With all our love</p>
         <p className="closing-script">See you</p>
         <h2>Johnlery <span>&amp;</span> Dona</h2>

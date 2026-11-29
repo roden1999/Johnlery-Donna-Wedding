@@ -7,9 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Centre of the monogram in SVG units (viewBox 0 0 1000 600).
-const ORIGIN = "500 300";
-const BIG = { x: -4000, y: -4000, width: 9000, height: 8600 };
+// Backdrop big enough to cover any screen around the 1000×600 viewBox.
+const BIG = { x: -1500, y: -1600, width: 4000, height: 3800 };
 
 function Monogram({ className }: { className: string }) {
   return (
@@ -34,14 +33,14 @@ export default function CinematicIntro() {
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const select = gsap.utils.selector(el);
-      const zooms = select(".cine-zoom");
-      const letters = select(".cine-letters");
-      gsap.set([...zooms, ...letters], { svgOrigin: ORIGIN });
 
+      // The monogram layer is painted once and then only moved as a GPU layer
+      // (CSS transforms on wrapper divs) — no per-frame SVG mask repaints, so
+      // it stays smooth on phones.
       // Entrance, played when the gate opens.
       const entrance = gsap
         .timeline({ paused: true })
-        .fromTo(letters, { scale: 0.78, opacity: 0, svgOrigin: ORIGIN }, { scale: 1, opacity: 1, svgOrigin: ORIGIN, duration: 2.4, ease: "expo.out" })
+        .fromTo(select(".cine-veil-intro"), { scale: 0.78, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.4, ease: "expo.out" })
         .fromTo(select(".cine-photo-zoom"), { scale: 1.5 }, { scale: 1, duration: 2.8, ease: "expo.out" }, 0)
         .from(select(".cine-caption > span"), { yPercent: 120, duration: 1.3, stagger: 0.12, ease: "expo.out" }, 0.6)
         .from(select(".cine-hint"), { opacity: 0, y: 12, duration: 1 }, 1.3);
@@ -56,12 +55,13 @@ export default function CinematicIntro() {
       // Scroll-driven fly-through.
       const tl = gsap.timeline({
         defaults: { ease: "none" },
-        scrollTrigger: { trigger: el, start: "top top", end: "+=240%", pin: true, scrub: 1, anticipatePin: 1 },
+        scrollTrigger: { trigger: el, start: "top top", end: "+=240%", pin: true, scrub: 0.6, anticipatePin: 1 },
       });
       tl.to(select(".cine-caption, .cine-hint"), { opacity: 0, y: -24, duration: 0.12 }, 0)
-        .fromTo(zooms, { scale: 1, svgOrigin: ORIGIN }, { scale: 18, svgOrigin: ORIGIN, duration: 0.72, ease: "power3.in" }, 0)
+        .fromTo(select(".cine-veil-wrap"), { scale: 1 }, { scale: 18, duration: 0.72, ease: "power3.in" }, 0)
+        .to(select(".cine-mono--line"), { opacity: 0, duration: 0.2 }, 0.08)
         .fromTo(select(".cine-photo"), { scale: 1.32 }, { scale: 1, duration: 0.72, ease: "power1.out" }, 0)
-        .to(select(".cine-veil"), { opacity: 0, duration: 0.2 }, 0.46)
+        .to(select(".cine-veil-wrap"), { opacity: 0, duration: 0.2 }, 0.46)
         .fromTo(select(".cine-shade"), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.6)
         .from(select(".cine-final .line > span"), { yPercent: 115, duration: 0.18, stagger: 0.06, ease: "power3.out" }, 0.72)
         .from(select(".cine-final .fade"), { opacity: 0, y: 20, duration: 0.14 }, 0.84)
@@ -83,7 +83,9 @@ export default function CinematicIntro() {
       </div>
       <div className="cine-shade" aria-hidden="true" />
 
-      <svg className="cine-veil" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <div className="cine-veil-wrap" aria-hidden="true">
+        <div className="cine-veil-intro">
+      <svg className="cine-veil" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet">
         <defs>
           <radialGradient id="cine-glow" gradientUnits="userSpaceOnUse" cx="500" cy="280" r="760">
             <stop offset="0" stopColor="#173459" />
@@ -92,23 +94,17 @@ export default function CinematicIntro() {
           </radialGradient>
           <mask id="cine-mask" maskUnits="userSpaceOnUse" {...BIG}>
             <rect {...BIG} fill="#fff" />
-            <g className="cine-zoom">
-              <g className="cine-letters">
-                <Monogram className="cine-mono cine-mono--cut" />
-              </g>
-            </g>
+            <Monogram className="cine-mono cine-mono--cut" />
           </mask>
         </defs>
         <rect {...BIG} fill="url(#cine-glow)" mask="url(#cine-mask)" />
-        <g className="cine-zoom">
-          <g className="cine-letters">
-            <Monogram className="cine-mono cine-mono--line" />
-          </g>
-        </g>
+        <Monogram className="cine-mono cine-mono--line" />
       </svg>
+        </div>
+      </div>
 
       <p className="cine-caption cine-caption--top"><span>Together with their families</span></p>
-      <p className="cine-caption cine-caption--bottom"><span>December 18, 2026 · Municipality of Mabini</span></p>
+      <p className="cine-caption cine-caption--bottom"><span>December 18, 2026 · Mabini Municipal Hall</span></p>
       <div className="cine-hint" aria-hidden="true"><span>Scroll</span><i /></div>
 
       <div className="cine-final">

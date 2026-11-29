@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import PetalFall from "./PetalFall";
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Full-screen opening gate. Tapping "Open invitation" parts the midnight doors,
+ * Full-screen opening gate. Tapping "Open wedding invitation" parts the midnight doors,
  * starts the music (it counts as the visitor's gesture), and kicks off the
  * cinematic intro behind it.
  */
@@ -64,6 +65,7 @@ export default function OpeningGate() {
     <div ref={root} className="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
       <div className="gate-door gate-door--left" aria-hidden="true"><span className="gate-stars" /></div>
       <div className="gate-door gate-door--right" aria-hidden="true"><span className="gate-stars" /></div>
+      <PetalFall />
 
       <div className="gate-inner">
         <div className="gate-seal" aria-hidden="true">
@@ -74,11 +76,11 @@ export default function OpeningGate() {
           <span className="gate-mono">J<i>&amp;</i>D</span>
         </div>
         <div className="gate-copy">
-          <p className="gate-eyebrow">You are invited</p>
+          <p className="gate-eyebrow">You are invited to the wedding of</p>
           <h2 id="gate-title" className="gate-names">Johnlery <em>&amp;</em> Dona</h2>
           <p className="gate-date">December 18, 2026 · Mabini</p>
           <button ref={button} type="button" className="gate-button" onClick={open}>
-            Open invitation
+            Open wedding invitation
           </button>
           <p className="gate-hint">Best with sound on ♪</p>
         </div>
