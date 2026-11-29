@@ -767,11 +767,3 @@ body.locked .topbar.is-tucked { transform: none; }
   inset: 0;
   background: radial-gradient(ellipse 78% 72% at 50% 44%, transparent 52%, rgba(6, 18, 41, .85) 100%);
 }
-
-/* Our portraits: keep the deeper "hover" tone at all times
-   (no backdrop lift, full bottom shade). The "View" label still appears on hover. */
-.gallery-item.studio img { filter: saturate(.95) contrast(1.04); }
-.gallery-item.studio::after { opacity: 1; }
-@media (min-width: 761px) {
-  .gallery-item.studio img { filter: none; }
-}
