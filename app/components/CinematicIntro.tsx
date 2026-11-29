@@ -76,10 +76,9 @@ export default function CinematicIntro() {
   return (
     <section ref={root} className="cine" aria-label="Johnlery and Dona · December 18, 2026">
       <div className="cine-photo">
-        <div className="cine-photo-zoom studio">
+        <div className="cine-photo-zoom">
           <Image src="/images/johnlery-donna/04-proposal.webp" alt="Johnlery offering Dona a bouquet"
             fill preload unoptimized sizes="100vw" />
-          <span className="studio-grain" aria-hidden="true" />
         </div>
       </div>
       <div className="cine-shade" aria-hidden="true" />
