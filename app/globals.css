@@ -737,3 +737,17 @@ body.locked .topbar.is-tucked { transform: none; }
 .closing { position: relative; overflow: hidden; }
 .closing > :not(.petal-fall) { position: relative; z-index: 1; }
 
+
+/* =====================================================================
+   Studio backdrop — the white backgrounds become a soft silver-blue
+   studio gradient (no grain, no vignette). The photo's whites are lifted
+   slightly so they melt into the gradient without a visible edge.
+   To undo: delete this block and the "studio" classes in the markup.
+   ===================================================================== */
+.studio {
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse 90% 80% at 50% 36%, #f1f3f7 0%, #d6dde8 46%, #aebbd0 100%) !important;
+}
+.studio img { mix-blend-mode: multiply; filter: brightness(1.07) contrast(1.03); }
+.studio--print { position: relative; display: block; }

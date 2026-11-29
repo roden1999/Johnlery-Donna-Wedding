@@ -277,7 +277,7 @@ export default function Home() {
           <div className="signature">J <span>&amp;</span> D</div>
         </div>
         <div className="portrait-card portrait-primary">
-          <div className="portrait-mat">
+          <div className="portrait-mat studio">
             <Image src="/images/johnlery-donna/06-bouquet-seated.webp" alt="Dona holding her bouquet, seated beside Johnlery" fill unoptimized />
           </div>
           <p><span>December</span> Our forever begins</p>
@@ -286,7 +286,7 @@ export default function Home() {
       </section>
 
       <section id="date" className="date-section section-pad">
-        <div className="date-photo-wrap">
+        <div className="date-photo-wrap studio">
           <Image src="/images/johnlery-donna/01-embrace.webp" alt="Johnlery and Dona holding their December 18 calendar against a midnight-blue backdrop" fill unoptimized />
         </div>
         <div className="date-card">
@@ -376,7 +376,7 @@ export default function Home() {
       </section>
 
       <section className="editorial-quote">
-        <div className="quote-portrait">
+        <div className="quote-portrait studio">
           <Image src="/images/johnlery-donna/07-playful-chair.webp" alt="Johnlery hiding the bouquet behind his back as Dona smiles at him" fill unoptimized />
         </div>
         <div className="quote-shade" />
@@ -387,13 +387,19 @@ export default function Home() {
         <h2 id="story-title">Our story</h2>
         <div className="story-prints">
           <div className="story-print">
-            <Image src="/images/johnlery-donna/07-playful-chair.webp" alt="Johnlery hiding flowers behind his back as Dona smiles" width={1360} height={2040} unoptimized />
+            <span className="studio studio--print">
+              <Image src="/images/johnlery-donna/07-playful-chair.webp" alt="Johnlery hiding flowers behind his back as Dona smiles" width={1360} height={2040} unoptimized />
+            </span>
           </div>
           <div className="story-print">
-            <Image src="/images/johnlery-donna/15-couch-playful.webp" alt="Dona reaching up to touch Johnlery’s chin" width={1360} height={2040} unoptimized />
+            <span className="studio studio--print">
+              <Image src="/images/johnlery-donna/15-couch-playful.webp" alt="Dona reaching up to touch Johnlery’s chin" width={1360} height={2040} unoptimized />
+            </span>
           </div>
           <div className="story-print">
-            <Image src="/images/johnlery-donna/01-embrace.webp" alt="Johnlery and Dona holding up their December 18 calendar" width={1254} height={1254} unoptimized />
+            <span className="studio studio--print">
+              <Image src="/images/johnlery-donna/01-embrace.webp" alt="Johnlery and Dona holding up their December 18 calendar" width={1254} height={1254} unoptimized />
+            </span>
           </div>
         </div>
         <div className="story-note">
@@ -412,7 +418,7 @@ export default function Home() {
         </div>
         <div className="gallery-grid">
           {gallery.map((photo, index) => (
-            <button className={`gallery-item item-${index + 1}`} type="button" key={photo.src} onClick={() => setSelectedPhoto(index)} aria-label={`Open photo: ${photo.alt}`}>
+            <button className={`gallery-item studio item-${index + 1}`} type="button" key={photo.src} onClick={() => setSelectedPhoto(index)} aria-label={`Open photo: ${photo.alt}`}>
               <Image src={photo.src} alt={photo.alt} fill unoptimized style={{ objectPosition: photo.position }} />
               <span aria-hidden="true">View</span>
             </button>
