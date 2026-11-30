@@ -875,3 +875,11 @@ body.locked .topbar.is-tucked { transform: none; }
   .real-floral { width: clamp(140px, 42vw, 220px); }
   .invitation .real-floral { opacity: .9; }
 }
+
+/* Keep the hero photo's scroll parallax inside the hero (it was peeking into the invitation) */
+.hero { overflow: hidden; }
+/* Phones: lift the little ✦ divider so it no longer cuts through "You are warmly invited" */
+@media (max-width: 760px) {
+  .floral-line { top: 18px; height: 42px; }
+  .invitation { padding-top: 104px; }
+}
