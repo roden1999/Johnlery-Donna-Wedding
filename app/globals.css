@@ -883,3 +883,18 @@ body.locked .topbar.is-tucked { transform: none; }
   .floral-line { top: 18px; height: 42px; }
   .invitation { padding-top: 104px; }
 }
+
+/* Our Parents — shown just before the principal sponsors */
+.wedding-parents { margin: 4rem auto 0; text-align: center; }
+.wedding-parents h3 { margin: 0; font: 400 clamp(2rem, 4vw, 3rem)/1.2 var(--font-serif); }
+/* Groom's and bride's parents side by side (also on phones), names stacked under each label */
+.parents-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 3rem; max-width: 680px; margin: 2rem auto 0; padding-top: 1.6rem; border-top: 1px solid var(--silver); }
+.parents-label { margin: 0 0 .7rem; color: var(--slate); text-transform: uppercase; font-size: 11px; font-weight: 600; letter-spacing: .26em; }
+.parents-name { margin: 0; font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.8; }
+.deceased-mark { color: var(--slate); }
+@media (max-width: 520px) {
+  .parents-grid { gap: 1rem 1rem; }
+  .parents-label { font-size: 9.5px; letter-spacing: .16em; }
+  .parents-name { font-size: 1.02rem; }
+}
+.venue-maps-name { margin: -12px 0 22px; color: #6a7891; font-size: 13px; font-style: italic; }

@@ -14,7 +14,23 @@ const WEDDING_DATE = new Date("2026-12-18T09:00:00+08:00");
 const WEDDING_MIDNIGHT = Date.parse("2026-12-18T00:00:00+08:00");
 const NEXT_MIDNIGHT = Date.parse("2026-12-19T00:00:00+08:00");
 const CITY_HALL_MAP = "https://share.google/lqM5U87BWELtojiPb";
-const RECEPTION_MAP = "https://share.google/18oaFI3DgVx6BZ50s";
+// Tsi&Nik Restaurant is listed on Google Maps as "Nik Nik Pizza Hauz & Kitchenette".
+const RECEPTION_MAP = "https://www.google.com/maps/search/?api=1&query=Nik%20Nik%20Pizza%20Hauz%20%26%20Kitchenette%20Mabini";
+
+// "deceased" adds a cross (†) after that name.
+const parents = [
+  { label: "Parents of the Groom", father: { name: "Tito Ramos", deceased: true }, mother: { name: "Florentina Ramos" } },
+  { label: "Parents of the Bride", father: { name: "Edgardo Maala", deceased: true }, mother: { name: "Dominga Maala" } },
+];
+
+function ParentName({ name, deceased }: { name: string; deceased?: boolean }) {
+  return (
+    <>
+      {name}
+      {deceased && <span className="deceased-mark"><span aria-hidden="true"> †</span><span className="sr-only"> (deceased)</span></span>}
+    </>
+  );
+}
 
 const sponsors = [
   "Lucelo Ramos & Mila Ramos",
@@ -313,7 +329,7 @@ export default function Home() {
             </li>
             <li>
               <span>After the ceremony · Reception</span>
-              <strong>Nik Nik Mabini</strong>
+              <strong>Tsi&amp;Nik Restaurant</strong>
               <a href={RECEPTION_MAP} target="_blank" rel="noreferrer">Directions to reception ↗</a>
             </li>
           </ol>
@@ -344,18 +360,31 @@ export default function Home() {
             <a className="venue-link" href={CITY_HALL_MAP} target="_blank" rel="noreferrer">Directions to city hall <span aria-hidden="true">↗</span></a>
           </article>
           <article>
-            <VenuePhoto name="Nik Nik Mabini" scene="the wooden bridge and hanging lights at Nik Nik Mabini"
+            <VenuePhoto name="Tsi&Nik Restaurant" scene="the wooden bridge and hanging lights at Tsi&Nik Restaurant"
               watercolor="/images/nik-nik-watercolor.png" photograph="/images/nik-nik-mabini.png" />
             <p className="eyebrow">Wedding reception</p>
-            <h3>Nik Nik Mabini</h3>
+            <h3>Tsi&amp;Nik Restaurant</h3>
             <p className="venue-note">Join us after the ceremony.</p>
-            <a className="venue-link" href={RECEPTION_MAP} target="_blank" rel="noreferrer">Directions to Nik Nik <span aria-hidden="true">↗</span></a>
+            <p className="venue-maps-name">On Google Maps: Nik Nik Pizza Hauz &amp; Kitchenette</p>
+            <a className="venue-link" href={RECEPTION_MAP} target="_blank" rel="noreferrer">Directions to Tsi&amp;Nik <span aria-hidden="true">↗</span></a>
           </article>
         </div>
+        <section className="wedding-parents" aria-label="Our parents">
+          <p className="eyebrow">With the blessing of</p>
+          <h3>Our Parents</h3>
+          <div className="parents-grid">
+            {parents.map(({ label, mother, father }) => (
+              <div className="parents-pair" key={label}>
+                <p className="parents-label">{label}</p>
+                <p className="parents-name"><ParentName {...father} /></p>
+                <p className="parents-name"><ParentName {...mother} /></p>
+              </div>
+            ))}
+          </div>
+        </section>
         <section className="principal-sponsors" aria-label="Principal sponsors">
-          <p className="eyebrow">Ninong &amp; Ninang</p>
-          <h3>Our Principal Sponsors</h3>
-          <p>Thank you for standing beside us as we exchange our vows.</p>
+          <p className="eyebrow">Our Principal Sponsors</p>
+          <h3>Ninong &amp; Ninang</h3>
           <ul className="sponsor-list">
             {sponsors.map(pair => {
               const [ninong, ninang] = pair.split(" & ");
