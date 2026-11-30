@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CinematicIntro from "./components/CinematicIntro";
+import FloralSpray from "./components/FloralSpray";
+import RealFloral from "./components/RealFloral";
 import MotionDirector from "./components/MotionDirector";
 import OpeningGate from "./components/OpeningGate";
 import PetalFall from "./components/PetalFall";
@@ -20,9 +22,9 @@ const sponsors = [
   "Sean Yi & Jaye Kim",
   "Antonio Beloso & Neneth Beloso",
   "Tristan Paolo Jusi & Gette Fundan",
-  "Ruth Fundan & Jun",
-  "Belia Sawali & Rene Sawali",
-  "Maileen Sarmiento & Gaddy Sarmiento",
+  "Jun & Ruth Fundan",
+  "Ireneo Sawali & Avelina Sawali",
+  "Gaddiel Sarmiento & Myleen Sarmiento",
 ];
 
 const gallery = [
@@ -267,7 +269,9 @@ export default function Home() {
         <a className="scroll-prompt" href="#invitation"><span>Open the invitation</span><i aria-hidden="true" /></a>
       </section>
 
-      <section id="invitation" className="invitation section-pad">
+      <section id="invitation" className="invitation section-pad has-florals">
+        <RealFloral corner="tl" />
+        <RealFloral corner="br" />
         <div className="floral-line" aria-hidden="true"><span>✦</span></div>
         <div className="invitation-copy reveal-copy">
           <p className="eyebrow">You are warmly invited</p>
@@ -323,7 +327,9 @@ export default function Home() {
       </section>
       )}
 
-      <section id="details" className="details section-pad">
+      <section id="details" className="details section-pad has-florals">
+        <FloralSpray corner="tr" />
+        <FloralSpray corner="bl" />
         <div className="details-heading">
           <p className="eyebrow">The celebration</p>
           <h2>Ceremony <em>&amp; reception</em></h2>
@@ -383,7 +389,9 @@ export default function Home() {
         <blockquote>“In every lifetime,<br />I would still choose you.”</blockquote>
       </section>
 
-      <section id="story" className="wedding-story" aria-labelledby="story-title">
+      <section id="story" className="wedding-story has-florals" aria-labelledby="story-title">
+        <FloralSpray corner="tl" />
+        <FloralSpray corner="tr" />
         <h2 id="story-title">Our story</h2>
         <div className="story-prints">
           <div className="story-print">
@@ -431,7 +439,9 @@ export default function Home() {
         <figcaption>For all our days.</figcaption>
       </figure>
 
-      <section className="closing section-pad">
+      <section className="closing section-pad has-florals">
+        <RealFloral corner="bl" />
+        <RealFloral corner="br" />
         <PetalFall density={0.8} />
         <p className="eyebrow light">With all our love</p>
         <p className="closing-script">See you</p>

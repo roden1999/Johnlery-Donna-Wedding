@@ -9,6 +9,9 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const all = <T extends Element = HTMLElement>(selector: string) => gsap.utils.toArray<T>(selector);
 const EXPO = "expo.out";
+// Play an entrance once and keep the trigger alive. ("once: true" kills the trigger,
+// and doing that while ScrollTrigger is refreshing crashes it.)
+const PLAY_ONCE = "play none none none";
 
 /**
  * Choreographs every scroll animation on the page: masked headline reveals,
@@ -47,7 +50,7 @@ export default function MotionDirector() {
       const heroName = SplitText.create(".hero h1 span", { type: "chars", mask: "chars", charsClass: "hero-char" });
       splits.push(heroName);
       gsap
-        .timeline({ scrollTrigger: { trigger: ".hero", start: "top 72%", once: true } })
+        .timeline({ scrollTrigger: { trigger: ".hero", start: "top 72%", toggleActions: PLAY_ONCE } })
         .fromTo(".hero-portrait", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(-6% -6% -6% -6%)", duration: 1.7, ease: "expo.inOut", clearProps: "clipPath" })
         .from(".hero-photo", { scale: 1.3, duration: 2.2, ease: EXPO }, 0.2)
         .from(".hero-frame", { opacity: 0, scale: 1.05, duration: 1.8, ease: EXPO }, 0.2)
@@ -75,7 +78,7 @@ export default function MotionDirector() {
                 duration: 1.4,
                 stagger: 0.12,
                 ease: EXPO,
-                scrollTrigger: { trigger: el, start: "top 86%", once: true },
+                scrollTrigger: { trigger: el, start: "top 86%", toggleActions: PLAY_ONCE },
               }),
           }),
         );
@@ -85,7 +88,7 @@ export default function MotionDirector() {
       all(".eyebrow")
         .filter((el) => !el.closest(".hero, .closing, .date-card"))
         .forEach((el) =>
-          gsap.from(el, { opacity: 0, letterSpacing: "0.7em", duration: 1.8, ease: EXPO, scrollTrigger: { trigger: el, start: "top 90%", once: true } }),
+          gsap.from(el, { opacity: 0, letterSpacing: "0.7em", duration: 1.8, ease: EXPO, scrollTrigger: { trigger: el, start: "top 90%", toggleActions: PLAY_ONCE } }),
         );
 
       /* ---------------- Invitation ---------------- */
@@ -99,17 +102,17 @@ export default function MotionDirector() {
       });
       gsap.from(".invitation-copy > p:not(.lead):not(.eyebrow), .signature", {
         opacity: 0, y: 30, stagger: 0.15, duration: 1.3, ease: EXPO,
-        scrollTrigger: { trigger: ".invitation-copy .lead", start: "top 70%", once: true },
+        scrollTrigger: { trigger: ".invitation-copy .lead", start: "top 70%", toggleActions: PLAY_ONCE },
       });
-      gsap.from(".floral-line", { scaleY: 0, transformOrigin: "50% 0%", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".invitation", start: "top 80%", once: true } });
-      gsap.from(".portrait-primary", { y: 160, rotation: 10, opacity: 0, duration: 2, ease: EXPO, scrollTrigger: { trigger: ".portrait-primary", start: "top 92%", once: true } });
+      gsap.from(".floral-line", { scaleY: 0, transformOrigin: "50% 0%", duration: 1.6, ease: "expo.inOut", scrollTrigger: { trigger: ".invitation", start: "top 80%", toggleActions: PLAY_ONCE } });
+      gsap.from(".portrait-primary", { y: 160, rotation: 10, opacity: 0, duration: 2, ease: EXPO, scrollTrigger: { trigger: ".portrait-primary", start: "top 92%", toggleActions: PLAY_ONCE } });
       gsap.fromTo(".portrait-primary .portrait-mat img", { scale: 1.2 }, {
         scale: 1, ease: "none", scrollTrigger: { trigger: ".portrait-primary", start: "top bottom", end: "bottom top", scrub: true },
       });
       gsap.to(".moon-orbit", { rotation: 220, ease: "none", scrollTrigger: { trigger: ".invitation", start: "top bottom", end: "bottom top", scrub: true } });
 
       /* ---------------- Save the date ---------------- */
-      const dateTl = gsap.timeline({ scrollTrigger: { trigger: "#date", start: "top 68%", once: true } });
+      const dateTl = gsap.timeline({ scrollTrigger: { trigger: "#date", start: "top 68%", toggleActions: PLAY_ONCE } });
       dateTl
         .fromTo(".date-photo-wrap", { clipPath: "inset(50% 50% 50% 50%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.7, ease: "expo.inOut", clearProps: "clipPath" })
         .from(".date-card > *", { opacity: 0, y: 34, stagger: 0.1, duration: 1.2, ease: EXPO }, 0.5);
@@ -131,31 +134,31 @@ export default function MotionDirector() {
       gsap.from(".countdown-grid > div, .wedding-itinerary li", {
         opacity: 0, rotationX: -85, y: 30, transformPerspective: 800, transformOrigin: "50% 100%",
         stagger: 0.12, duration: 1.4, ease: EXPO,
-        scrollTrigger: { trigger: ".countdown", start: "top 85%", once: true },
+        scrollTrigger: { trigger: ".countdown", start: "top 85%", toggleActions: PLAY_ONCE },
       });
 
       /* ---------------- Celebration details ---------------- */
       gsap.from(".detail-cards article", {
         y: 120, opacity: 0, stagger: 0.18, duration: 1.6, ease: EXPO,
-        scrollTrigger: { trigger: ".detail-cards", start: "top 84%", once: true },
+        scrollTrigger: { trigger: ".detail-cards", start: "top 84%", toggleActions: PLAY_ONCE },
       });
       all(".venue-picture").forEach((picture) =>
         gsap.fromTo(picture, { clipPath: "inset(0% 0% 100% 0%)" }, {
           clipPath: "inset(0% 0% 0% 0%)", duration: 1.6, ease: "expo.inOut", clearProps: "clipPath",
-          scrollTrigger: { trigger: picture, start: "top 86%", once: true },
+          scrollTrigger: { trigger: picture, start: "top 86%", toggleActions: PLAY_ONCE },
         }),
       );
       gsap.from(".sponsor-list li", {
         opacity: 0, y: 22, stagger: 0.07, duration: 1.1, ease: EXPO,
-        scrollTrigger: { trigger: ".sponsor-list", start: "top 85%", once: true },
+        scrollTrigger: { trigger: ".sponsor-list", start: "top 85%", toggleActions: PLAY_ONCE },
       });
       gsap.from(".principal-sponsors > p:not(.eyebrow), .gallery-heading > p", {
         opacity: 0, y: 24, duration: 1.2, ease: EXPO, stagger: 0.1,
-        scrollTrigger: { trigger: ".principal-sponsors", start: "top 85%", once: true },
+        scrollTrigger: { trigger: ".principal-sponsors", start: "top 85%", toggleActions: PLAY_ONCE },
       });
       gsap.from(".swatches > span", {
         scaleY: 0, transformOrigin: "50% 100%", stagger: 0.09, duration: 1.4, ease: "expo.inOut",
-        scrollTrigger: { trigger: ".swatches", start: "top 88%", once: true },
+        scrollTrigger: { trigger: ".swatches", start: "top 88%", toggleActions: PLAY_ONCE },
       });
 
       /* ---------------- Editorial quote (pinned on desktop) ---------------- */
@@ -184,19 +187,23 @@ export default function MotionDirector() {
         duration: 2,
         stagger: 0.2,
         ease: "elastic.out(1, 0.5)",
-        scrollTrigger: { trigger: ".story-prints", start: "top 80%", once: true },
+        scrollTrigger: { trigger: ".story-prints", start: "top 80%", toggleActions: PLAY_ONCE },
       });
       gsap.from(".story-note p", {
         opacity: 0, y: 34, stagger: 0.16, duration: 1.3, ease: EXPO,
-        scrollTrigger: { trigger: ".story-note", start: "top 82%", once: true },
+        scrollTrigger: { trigger: ".story-note", start: "top 82%", toggleActions: PLAY_ONCE },
       });
 
       /* ---------------- Portrait gallery ---------------- */
       gsap.set(".gallery-item", { clipPath: "inset(100% 0% 0% 0%)" });
+      const revealed = new WeakSet<Element>();
       ScrollTrigger.batch(".gallery-item", {
         start: "top 90%",
-        once: true,
-        onEnter: (batch) => {
+        onEnter: (entering) => {
+          // Reveal each portrait only once, without killing triggers mid-refresh.
+          const batch = entering.filter((item) => !revealed.has(item));
+          if (!batch.length) return;
+          batch.forEach((item) => revealed.add(item));
           gsap.to(batch, { clipPath: "inset(0% 0% 0% 0%)", duration: 1.5, stagger: 0.12, ease: "expo.inOut", clearProps: "clipPath" });
           gsap.fromTo(batch.map((item) => item.querySelector("img")), { scale: 1.4 }, {
             scale: 1, duration: 2, stagger: 0.12, ease: EXPO, clearProps: "transform",
@@ -219,15 +226,44 @@ export default function MotionDirector() {
       splits.push(caption);
       gsap.from(caption.words, {
         opacity: 0, y: 40, filter: "blur(10px)", stagger: 0.14, duration: 1.4, ease: EXPO,
-        scrollTrigger: { trigger: ".proposal-banner", start: "top 70%", once: true },
+        scrollTrigger: { trigger: ".proposal-banner", start: "top 70%", toggleActions: PLAY_ONCE },
       });
 
       /* ---------------- Closing ---------------- */
       gsap
-        .timeline({ scrollTrigger: { trigger: ".closing", start: "top 72%", once: true } })
+        .timeline({ scrollTrigger: { trigger: ".closing", start: "top 72%", toggleActions: PLAY_ONCE } })
         .from(".closing .eyebrow, .closing-script", { opacity: 0, y: 30, stagger: 0.15, duration: 1.3, ease: EXPO })
         .from(".closing-date i", { scaleX: 0, duration: 1.5, ease: "expo.inOut" }, 0.4)
         .from(".closing-date, .closing > a", { opacity: 0, duration: 1.2, stagger: 0.12 }, 0.6);
+
+      /* ---------------- Floral corners draw themselves in ---------------- */
+      all<SVGSVGElement>(".has-florals > .floral").forEach((spray) => {
+        gsap
+          .timeline({ scrollTrigger: { trigger: spray, start: "top 92%", toggleActions: PLAY_ONCE } })
+          .fromTo(spray.querySelectorAll(".fl-line"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 2.6, stagger: 0.025, ease: "power2.inOut" })
+          .from(spray.querySelectorAll(".fl-fill, .fl-dot"), { opacity: 0, duration: 1.6, stagger: 0.02 }, 0.8);
+      });
+
+      /* ---------------- Real floral corners bloom in ---------------- */
+      all(".has-florals > .real-floral").forEach((corner) => {
+        const img = corner.querySelector("img");
+        if (!img) return;
+        const top = corner.classList.contains("real-floral--tl") || corner.classList.contains("real-floral--tr");
+        gsap.from(img, {
+          opacity: 0,
+          scale: 0.82,
+          rotate: top ? -7 : 7,
+          transformOrigin: top ? "0% 0%" : "100% 100%",
+          duration: 2,
+          ease: EXPO,
+          scrollTrigger: { trigger: corner, start: "top 92%", toggleActions: PLAY_ONCE },
+        });
+        gsap.fromTo(img, { yPercent: top ? -4 : 4 }, {
+          yPercent: top ? 4 : -4,
+          ease: "none",
+          scrollTrigger: { trigger: corner.parentElement, start: "top bottom", end: "bottom top", scrub: true },
+        });
+      });
 
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
