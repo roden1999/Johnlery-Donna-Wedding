@@ -15,7 +15,7 @@ const WEDDING_MIDNIGHT = Date.parse("2026-12-18T00:00:00+08:00");
 const NEXT_MIDNIGHT = Date.parse("2026-12-19T00:00:00+08:00");
 const CITY_HALL_MAP = "https://share.google/lqM5U87BWELtojiPb";
 // Tsi&Nik Restaurant is listed on Google Maps as "Nik Nik Pizza Hauz & Kitchenette".
-const RECEPTION_MAP = "https://www.google.com/maps/search/?api=1&query=Nik%20Nik%20Pizza%20Hauz%20%26%20Kitchenette%20Mabini";
+const RECEPTION_MAP = "https://www.google.com/maps/place/Nik+Nik+Pizza+Hauz+%26+Kitchenette/@13.7473395,120.9386334,18.29z/data=!4m9!1m2!2m1!1sTsi%26nik+restaurant!3m5!1s0x33bd0700345dc057:0x2d447898083e360!8m2!3d13.7474285!4d120.940561!16s%2Fg%2F11sbwqbc3g";
 
 // "deceased" adds a cross (†) after that name.
 const parents = [
