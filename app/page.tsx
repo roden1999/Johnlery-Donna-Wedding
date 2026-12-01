@@ -40,7 +40,7 @@ const sponsors = [
   "Antonio Beloso & Neneth Beloso",
   "Ireneo Sawali & Avelina Sawali",
   "Tristan Paolo Jusi & Gette Fundan",
-  "Angelito Faustino Jr. & Ruth Fundan",
+  "Angelito Faustino Jr. & Ruth Faustino",
   "Gaddiel Sarmiento & Myleen Sarmiento",
 ];
 
@@ -384,8 +384,8 @@ export default function Home() {
           </div>
         </section>
         <section className="principal-sponsors" aria-label="Principal sponsors">
-          <p className="eyebrow">Our Principal Sponsors</p>
-          <h3>Ninong &amp; Ninang</h3>
+          <p className="eyebrow">Ninong &amp; Ninang</p>
+          <h3>Our Principal Sponsors</h3>
           <ul className="sponsor-list">
             {sponsors.map(pair => {
               const [ninong, ninang] = pair.split(" & ");
