@@ -346,6 +346,7 @@ export default function Home() {
 
       <section id="details" className="details section-pad has-florals">
         <FloralSpray corner="tr" />
+        <FloralSpray corner="bl" />
         <div className="details-heading">
           <p className="eyebrow">The celebration</p>
           <h2>Ceremony <em>&amp; reception</em></h2>
@@ -400,6 +401,15 @@ export default function Home() {
           </ul>
         </section>
         <DressCode />
+        <div className="palette-block">
+          <div>
+            <p className="eyebrow">Our wedding palette</p>
+            <h3>Midnight, moonlight<br />&amp; a touch of silver</h3>
+          </div>
+          <div className="swatches" aria-label="Wedding palette: midnight blue, navy, slate blue, silver, and pearl">
+            {["#07152f", "#112c55", "#536d94", "#aab5c7", "#eef1f6"].map((color, index) => <span key={color} style={{ backgroundColor: color }}><i>{["Midnight", "Navy", "Slate", "Silver", "Pearl"][index]}</i></span>)}
+          </div>
+        </div>
       </section>
 
       <section className="editorial-quote">
