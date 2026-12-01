@@ -293,8 +293,8 @@ export default function Home() {
         <div className="invitation-copy reveal-copy">
           <p className="eyebrow">You are warmly invited</p>
           <h2>One promise.<br /><em>One beautiful forever.</em></h2>
-          <p className="lead">Johnlery Ramos and Dona Maala invite you to witness their civil wedding in Mabini.</p>
-          <p>Join us as we celebrate a love that feels like home—steady, luminous, and entirely our own.</p>
+          <p className="lead">Johnlery Ramos and Dona Maala invite you to witness their Civil Wedding Ceremony.</p>
+          <p>Join us as we celebrate a love, commitment, and a beautiful new beginning.</p>
           <div className="signature">J <span>&amp;</span> D</div>
         </div>
         <div className="portrait-card portrait-primary">
