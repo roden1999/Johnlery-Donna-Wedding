@@ -65,7 +65,7 @@ export default function MotionDirector() {
       gsap.to(".hero-portrait", { yPercent: desktop ? 10 : 14, ease: "none", scrollTrigger: heroAway });
 
       /* ---------------- Masked headline reveals ---------------- */
-      all(".invitation-copy h2, .details-heading h2, .gallery-heading h2, #story-title, .wedding-parents h3, .principal-sponsors h3, .palette-block h3, .closing h2, .wedding-itinerary h2").forEach((el) => {
+      all(".invitation-copy h2, .details-heading h2, .gallery-heading h2, #story-title, .wedding-parents h3, .principal-sponsors h3, .closing h2, .wedding-itinerary h2").forEach((el) => {
         splits.push(
           SplitText.create(el, {
             type: "lines",
@@ -156,21 +156,13 @@ export default function MotionDirector() {
         opacity: 0, y: 28, stagger: 0.15, duration: 1.3, ease: EXPO,
         scrollTrigger: { trigger: ".parents-grid", start: "top 85%", toggleActions: PLAY_ONCE },
       });
-      gsap.from(".dress-code > p:not(.eyebrow), .dress-title", {
-        opacity: 0, y: 24, stagger: 0.1, duration: 1.2, ease: EXPO,
-        scrollTrigger: { trigger: ".dress-code", start: "top 85%", toggleActions: PLAY_ONCE },
-      });
-      gsap.from(".dress-color", {
-        opacity: 0, y: 50, stagger: 0.15, duration: 1.4, ease: EXPO,
-        scrollTrigger: { trigger: ".dress-colors", start: "top 88%", toggleActions: PLAY_ONCE },
+      gsap.from(".dress-code-figure", {
+        opacity: 0, y: 60, scale: 0.97, duration: 1.6, ease: EXPO,
+        scrollTrigger: { trigger: ".dress-code-figure", start: "top 88%", toggleActions: PLAY_ONCE },
       });
       gsap.from(".principal-sponsors > p:not(.eyebrow), .gallery-heading > p", {
         opacity: 0, y: 24, duration: 1.2, ease: EXPO, stagger: 0.1,
         scrollTrigger: { trigger: ".principal-sponsors", start: "top 85%", toggleActions: PLAY_ONCE },
-      });
-      gsap.from(".swatches > span", {
-        scaleY: 0, transformOrigin: "50% 100%", stagger: 0.09, duration: 1.4, ease: "expo.inOut",
-        scrollTrigger: { trigger: ".swatches", start: "top 88%", toggleActions: PLAY_ONCE },
       });
 
       /* ---------------- Editorial quote (pinned on desktop) ---------------- */
