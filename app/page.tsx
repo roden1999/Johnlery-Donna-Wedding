@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CinematicIntro from "./components/CinematicIntro";
+import DressCode from "./components/DressCode";
 import FloralSpray from "./components/FloralSpray";
 import RealFloral from "./components/RealFloral";
 import MotionDirector from "./components/MotionDirector";
@@ -37,9 +38,9 @@ const sponsors = [
   "Allan Maralit & Maria Maralit",
   "Sean Yi & Jaye Kim",
   "Antonio Beloso & Neneth Beloso",
-  "Tristan Paolo Jusi & Gette Fundan",
-  "Jun & Ruth Fundan",
   "Ireneo Sawali & Avelina Sawali",
+  "Tristan Paolo Jusi & Gette Fundan",
+  "Angelito Faustino Jr. & Ruth Fundan",
   "Gaddiel Sarmiento & Myleen Sarmiento",
 ];
 
@@ -398,6 +399,7 @@ export default function Home() {
               );
             })}
           </ul>
+          <DressCode />
         </section>
         <div className="palette-block">
           <div>
