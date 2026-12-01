@@ -364,7 +364,7 @@ export default function Home() {
             <VenuePhoto name="Tsi&Nik Restaurant" scene="the wooden bridge and hanging lights at Tsi&Nik Restaurant"
               watercolor="/images/nik-nik-watercolor.png" photograph="/images/nik-nik-mabini.png" />
             <p className="eyebrow">Wedding reception</p>
-            <h3>Tsi&amp;Nik Restaurant</h3>
+            <h3>Tsi&amp;Nik Restaurant 2nd floor</h3>
             <p className="venue-note">Join us after the ceremony.</p>
             <p className="venue-maps-name">On Google Maps: Nik Nik Pizza Hauz &amp; Kitchenette</p>
             <a className="venue-link" href={RECEPTION_MAP} target="_blank" rel="noreferrer">Directions to Tsi&amp;Nik <span aria-hidden="true">↗</span></a>
