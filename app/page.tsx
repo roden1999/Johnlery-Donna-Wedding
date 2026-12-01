@@ -15,7 +15,7 @@ const WEDDING_DATE = new Date("2026-12-18T09:00:00+08:00");
 const WEDDING_MIDNIGHT = Date.parse("2026-12-18T00:00:00+08:00");
 const NEXT_MIDNIGHT = Date.parse("2026-12-19T00:00:00+08:00");
 const CITY_HALL_MAP = "https://share.google/lqM5U87BWELtojiPb";
-// Tsi&Nik Restaurant is listed on Google Maps as "Nik Nik Pizza Hauz & Kitchenette".
+// Reception: Nik-Nik Pizza Hauz & Kitchenette (2nd floor) — exact Google Maps pin.
 const RECEPTION_MAP = "https://www.google.com/maps/place/Nik+Nik+Pizza+Hauz+%26+Kitchenette/@13.7473395,120.9386334,18.29z/data=!4m9!1m2!2m1!1sTsi%26nik+restaurant!3m5!1s0x33bd0700345dc057:0x2d447898083e360!8m2!3d13.7474285!4d120.940561!16s%2Fg%2F11sbwqbc3g";
 
 // "deceased" adds a cross (†) after that name.
@@ -330,7 +330,7 @@ export default function Home() {
             </li>
             <li>
               <span>After the ceremony · Reception</span>
-              <strong>Tsi&amp;Nik Restaurant</strong>
+              <strong>Nik-Nik Pizza Hauz &amp; Kitchenette · 2nd floor</strong>
               <a href={RECEPTION_MAP} target="_blank" rel="noreferrer">Directions to reception ↗</a>
             </li>
           </ol>
@@ -361,13 +361,12 @@ export default function Home() {
             <a className="venue-link" href={CITY_HALL_MAP} target="_blank" rel="noreferrer">Directions to city hall <span aria-hidden="true">↗</span></a>
           </article>
           <article>
-            <VenuePhoto name="Tsi&Nik Restaurant" scene="the wooden bridge and hanging lights at Tsi&Nik Restaurant"
+            <VenuePhoto name="Nik-Nik Pizza Hauz & Kitchenette" scene="the wooden bridge and hanging lights at Nik-Nik Pizza Hauz & Kitchenette"
               watercolor="/images/nik-nik-watercolor.png" photograph="/images/nik-nik-mabini.png" />
             <p className="eyebrow">Wedding reception</p>
-            <h3>Tsi&amp;Nik Restaurant 2nd floor</h3>
-            <p className="venue-note">Join us after the ceremony.</p>
-            <p className="venue-maps-name">On Google Maps: Nik Nik Pizza Hauz &amp; Kitchenette</p>
-            <a className="venue-link" href={RECEPTION_MAP} target="_blank" rel="noreferrer">Directions to Tsi&amp;Nik <span aria-hidden="true">↗</span></a>
+            <h3>Nik-Nik Pizza Hauz &amp; Kitchenette</h3>
+            <p className="venue-note">2nd floor · Join us after the ceremony.</p>
+            <a className="venue-link" href={RECEPTION_MAP} target="_blank" rel="noreferrer">Directions to Nik-Nik <span aria-hidden="true">↗</span></a>
           </article>
         </div>
         <section className="wedding-parents" aria-label="Our parents">
