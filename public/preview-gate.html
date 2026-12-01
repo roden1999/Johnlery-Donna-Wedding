@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preview · Envelope opening</title>
+<style>
+  :root {
+    --serif: Baskerville, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --script: "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
+    --sans: "Avenir Next", Avenir, "Century Gothic", "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #eef1f6;
+    font-family: var(--sans);
+    background:
+      radial-gradient(1.4px 1.4px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 34% 72%, #dbe5f5 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 68% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 82% 58%, #cfdaec 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 22% 44%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 90% 30%, #fff 50%, transparent 51%),
+      radial-gradient(ellipse 120% 80% at 50% 40%, #1b365c 0%, #0b1d3c 45%, #040c1e 90%);
+  }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 24px; }
+  .hint { margin-top: 26px !important; }
+  .eyebrow { margin: 0; color: #c3cee0; font: italic clamp(15px, 2.2vw, 20px)/1.3 var(--serif); text-align: center; }
+
+  /* ---------- Envelope ---------- */
+  .envelope {
+    position: relative;
+    width: min(84vw, 460px);
+    aspect-ratio: 1.42;
+    perspective: 1400px;
+  }
+  .env-back {
+    position: absolute; inset: 0; border-radius: 10px;
+    background: linear-gradient(165deg, #1a2f5f, #0e1e42);
+    box-shadow: 0 40px 90px rgba(0, 4, 16, .6), 0 8px 20px rgba(0, 4, 16, .35);
+  }
+  .env-liner {
+    position: absolute; inset: 6px; border-radius: 6px;
+    background:
+      repeating-linear-gradient(45deg, rgba(220, 228, 242, .05) 0 6px, transparent 6px 12px),
+      linear-gradient(180deg, #c7d0de, #9aa6bc);
+    opacity: .9;
+  }
+  /* The invitation card that slides out */
+  .card {
+    position: absolute; left: 7%; right: 7%; top: 8%; height: 86%;
+    z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 6% 8%;
+    border-radius: 4px;
+    color: #15295a; text-align: center;
+    background: radial-gradient(120% 90% at 30% 10%, #fdfcf9, #f3f0e9 70%);
+    box-shadow: 0 10px 30px rgba(0, 8, 24, .35);
+    transition: transform 1.1s cubic-bezier(.65, 0, .25, 1), z-index 0s;
+  }
+  .card::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(118, 133, 160, .55); border-radius: 2px; }
+  .card small { color: #5a6b86; text-transform: uppercase; font-size: clamp(7.5px, 1.3vw, 10px); letter-spacing: .26em; }
+  .card .names { margin: .3em 0 .2em; font: 400 clamp(26px, 5.6vw, 44px)/1.05 var(--script); color: #15295a; }
+  .card .names i { display: block; font-style: normal; font-size: .55em; color: #7d8ba3; }
+  .card .when { margin-top: .5em; color: #3d5175; font: italic clamp(10px, 1.9vw, 14px)/1.4 var(--serif); }
+
+  /* Front pocket with the V fold */
+  .pocket {
+    position: absolute; inset: 0; z-index: 3; border-radius: 10px;
+    clip-path: polygon(0 0, 50% 49%, 100% 0, 100% 100%, 0 100%);
+    background: linear-gradient(170deg, #233c75 0%, #172b58 55%, #10204a 100%);
+  }
+  .folds { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; pointer-events: none; }
+  .folds path { fill: none; stroke: rgba(214, 224, 238, .45); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .address {
+    position: absolute; left: 0; right: 0; bottom: 7%; z-index: 5;
+    text-align: center; color: #dde4ef;
+  }
+  .address .to { display: block; margin-bottom: 2px; color: #aab6cc; text-transform: uppercase; font-size: clamp(7.5px, 1.3vw, 10px); letter-spacing: .3em; }
+  .address .names { font: 400 clamp(26px, 5.4vw, 40px)/1.1 var(--script); text-shadow: 0 2px 10px rgba(0, 6, 20, .5); }
+  .address .date { display: block; margin-top: 4px; color: #c3cee0; font-size: clamp(8px, 1.4vw, 11px); letter-spacing: .32em; }
+
+  /* Top flap */
+  .flap {
+    position: absolute; left: 0; right: 0; top: 0; height: 50%; z-index: 6;
+    transform-origin: 50% 0;
+    transform-style: preserve-3d;
+    transition: transform .9s cubic-bezier(.65, 0, .3, 1), z-index 0s .45s;
+  }
+  .flap::before, .flap::after { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); border-radius: 10px 10px 0 0; backface-visibility: hidden; }
+  .flap::before { background: linear-gradient(180deg, #e4e9f1, #9fabc0); }
+  .flap::after { inset: 0 2px 3px 2px; background: linear-gradient(180deg, #1d3468, #13265a 70%, #0f2050); }
+  .flap-inside { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 100%); transform: rotateX(180deg); backface-visibility: hidden;
+    background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .06) 0 6px, transparent 6px 12px), linear-gradient(0deg, #c7d0de, #a3aec2); }
+
+  /* Wax seal on the flap tip */
+  .seal {
+    position: absolute; z-index: 8; left: 50%; top: 50%;
+    width: clamp(64px, 14vw, 88px); aspect-ratio: 1; margin: calc(clamp(64px, 14vw, 88px) / -2) 0 0 calc(clamp(64px, 14vw, 88px) / -2);
+    padding: 0; border: 0; background: none; cursor: pointer;
+    filter: drop-shadow(0 8px 12px rgba(0, 8, 24, .55));
+    transition: transform .5s cubic-bezier(.3, 1.6, .5, 1), opacity .4s ease;
+  }
+  .seal::after { content: ""; position: absolute; inset: -7px; border: 1px solid rgba(222, 230, 244, .75); border-radius: 50%; animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(.92); opacity: .9; } 100% { transform: scale(1.35); opacity: 0; } }
+  .seal svg { width: 100%; height: 100%; display: block; }
+
+  .flower { position: absolute; z-index: 7; height: auto; pointer-events: none; filter: drop-shadow(0 10px 16px rgba(0, 6, 20, .35)); transition: transform 1s ease, opacity 1s ease; }
+  .flower.tl { width: 46%; left: -15%; top: -20%; }
+  .flower.br { width: 40%; right: -12%; bottom: -15%; }
+
+  .hint { margin: 0; color: rgba(214, 224, 238, .78); text-transform: uppercase; font-size: 11px; letter-spacing: .18em; text-align: center; }
+  .replay { display: none; padding: 10px 24px; border: 1px solid rgba(220, 229, 241, .6); border-radius: 999px; background: transparent; color: #eef1f6; text-transform: uppercase; font-size: 11px; letter-spacing: .2em; cursor: pointer; }
+
+  /* ---------- Opened ---------- */
+  .open .seal { transform: scale(1.25) rotate(25deg); opacity: 0; pointer-events: none; }
+  .open .flap { transform: rotateX(180deg); z-index: 1; }
+  .open .card { transform: translateY(-58%); transition-delay: .75s; }
+  .open.out .card { z-index: 9; transform: translateY(-58%) scale(1.06); }
+  .open .flower.tl { transform: translate(-12px, -10px) rotate(-4deg); }
+  .open .flower.br { transform: translate(12px, 10px) rotate(4deg); }
+  .open ~ .hint { opacity: 0; }
+  .open ~ .replay { display: inline-block; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <p class="eyebrow">You are invited to the wedding of</p>
+
+    <div class="envelope" id="env">
+      <div class="env-back"><div class="env-liner"></div></div>
+
+      <div class="card">
+        <small>Together with their families</small>
+        <p class="names">Johnlery <i>&amp;</i> Dona</p>
+        <small>request the joy of your presence</small>
+        <p class="when">Friday, December 18, 2026 · nine in the morning<br />Mabini Municipal Hall</p>
+      </div>
+
+      <div class="pocket"></div>
+      <svg class="folds" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L50 49 L100 100" /></svg>
+      <p class="address"><span class="to">To our dearest family &amp; friends</span><span class="names">Johnlery &amp; Dona</span><span class="date">12 · 18 · 2026</span></p>
+
+      <div class="flap"><div class="flap-inside"></div></div>
+
+      <button class="seal" id="seal" aria-label="Open the invitation">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <radialGradient id="wf" cx="38%" cy="32%" r="78%"><stop offset="0" stop-color="#fbfcfe"/><stop offset=".32" stop-color="#dce2ec"/><stop offset=".68" stop-color="#a5b0c3"/><stop offset="1" stop-color="#6c788f"/></radialGradient>
+            <radialGradient id="ww" cx="60%" cy="65%" r="75%"><stop offset="0" stop-color="#eef1f6"/><stop offset=".55" stop-color="#bcc5d4"/><stop offset="1" stop-color="#8995ab"/></radialGradient>
+          </defs>
+          <path fill="url(#wf)" d="M190 100 C190 112 184 118 186 128 C178 136 176 146 166 150 C160 160 152 166 140 168 C130 176 120 178 108 180 C98 186 86 184 76 180 C64 180 54 174 46 166 C34 162 28 152 22 142 C14 132 12 120 12 108 C8 96 12 84 16 74 C18 62 26 52 34 44 C42 34 54 28 66 22 C78 16 90 14 102 12 C114 12 126 14 136 20 C148 24 158 32 166 42 C176 50 182 62 186 74 C190 82 192 92 190 100 Z"/>
+          <circle cx="100" cy="100" r="64" fill="url(#ww)"/>
+          <circle cx="100" cy="100" r="64" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.6" transform="translate(-1 -1)"/>
+          <circle cx="100" cy="100" r="64" fill="none" stroke="rgba(52,63,86,.45)" stroke-width="1.6" transform="translate(1.2 1.2)"/>
+          <text x="100" y="100" text-anchor="middle" dominant-baseline="central" fill="#7e8aa2" style="font: 46px Baskerville, Georgia, serif">J<tspan style="font-family: 'Segoe Script', cursive; font-size: .62em">&amp;</tspan>D</text>
+        </svg>
+      </button>
+
+      <img class="flower tl" src="/images/florals/corner-top-left.webp" alt="" />
+      <img class="flower br" src="/images/florals/corner-bottom-right.webp" alt="" />
+    </div>
+
+    <p class="hint">Tap the seal to open · Best with sound on ♪</p>
+    <button class="replay" id="replay">Replay preview</button>
+  </div>
+
+<script>
+  const env = document.getElementById('env');
+  document.getElementById('seal').addEventListener('click', () => {
+    env.classList.add('open');
+    setTimeout(() => env.classList.add('out'), 1900);
+  });
+  document.getElementById('replay').addEventListener('click', () => env.classList.remove('open', 'out'));
+</script>
+</body>
+</html>

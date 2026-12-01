@@ -37,7 +37,7 @@ const sponsors = [
   "Lucelo Ramos & Mila Ramos",
   "Allan Maralit & Maria Maralit",
   "Sean Yi & Jaye Kim",
-  "Antonio Beloso & Neneth Beloso",
+  "Antonio Brucal & Neneth Brucal",
   "Ireneo Sawali & Avelina Sawali",
   "Tristan Paolo Jusi & Gette Fundan",
   "Angelito Faustino Jr. & Ruth Faustino",
